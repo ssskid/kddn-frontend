@@ -23,7 +23,7 @@
       <label>제목<input name="title" type="text" maxlength="200" th:value="${post != null ? post.title : (replyParent != null ? initialTitle : '')}" required></label>
       <fieldset th:if="${viewerAdmin and replyParent == null and (post == null or post.parent_post_id == null)}" class="notice-card">
         <legend>관리자 공지 설정</legend>
-        <label><input type="checkbox" name="notice" th:checked="${post != null and post.notice_set_at != null}"> 이 게시물을 목록 위에 공지로 표시</label>
+        <label class="check-row"><input type="checkbox" name="notice" th:checked="${post != null and post.notice_set_at != null}"><span>이 게시물을 목록 위에 공지로 표시</span></label>
         <label>공지 종료일 (한국 시간)<input type="date" name="noticeEnd" th:value="${post != null ? post.notice_end_date : ''}"><small>비워두면 무기한입니다. 종료일 당일 자정까지 표시됩니다.</small></label>
       </fieldset>
       <div class="editor-field">
@@ -37,7 +37,7 @@
       </div>
       <section th:if="${post != null and !#lists.isEmpty(attachments)}" class="existing-attachments">
         <h2>현재 이미지</h2>
-        <label th:each="image : ${attachments}" class="attachment-remove"><img th:src="@{/media/{id}(id=${image.id})}" alt="첨부 이미지 미리보기"><span><input type="checkbox" name="removeImage" th:value="${image.id}"> 이 이미지 제거</span></label>
+        <label th:each="image : ${attachments}" class="attachment-remove"><img th:src="@{/media/{id}(id=${image.id})}" alt="첨부 이미지 미리보기"><span class="check-row"><input type="checkbox" name="removeImage" th:value="${image.id}"><span>이 이미지 제거</span></span></label>
       </section>
       <label>이미지 첨부<input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple><small>게시물당 최대 5장, 파일당 3 MiB, 긴 변 4096px</small></label>
       <div class="form-actions"><a class="button button-outline" th:if="${replyParent != null}" th:href="@{/posts/{id}(id=${replyParent.id})}">취소</a><a class="button button-outline" th:unless="${replyParent != null}" href="/boards">취소</a><button id="post-save-button" class="button" type="submit">저장</button></div>

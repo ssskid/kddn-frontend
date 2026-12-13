@@ -3,7 +3,7 @@
 @media(min-width:761px) and (max-width:1050px){.page-wrap,.home-page,.site-footer{width:min(100% - 56px,900px)}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 .skip-link{position:absolute;top:-60px;left:12px;z-index:20;padding:9px 14px;border-radius:8px;background:#fff;color:var(--green);box-shadow:0 2px 12px #0002}.skip-link:focus{top:10px}
-.attachment-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-block:1.5rem}.attachment-gallery img,.attachment-remove img{display:block;width:100%;height:auto;max-height:32rem;object-fit:contain;border-radius:var(--radius);background:#eceeea}.attachment-remove{display:block;max-width:24rem}.attachment-remove span{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}.mfa-secret{display:block;overflow-wrap:anywhere;padding:1rem;background:#eceeea}.recovery-code-list{columns:2;font-family:monospace;line-height:2}
+.attachment-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-block:1.5rem}.attachment-gallery img,.attachment-remove img{display:block;width:100%;height:auto;max-height:32rem;object-fit:contain;border-radius:var(--radius);background:#eceeea}.attachment-remove{display:block;max-width:24rem}.attachment-remove>span{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}.mfa-secret{display:block;overflow-wrap:anywhere;padding:1rem;background:#eceeea}.recovery-code-list{columns:2;font-family:monospace;line-height:2}
 
 .account-nav form{margin:0}.current-user-id{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}.logout-inline .quiet-link{border:0;background:none;color:var(--ink);padding:0;cursor:pointer}
 .member-picker{display:flex;gap:8px}.member-picker input{flex:1;min-width:0}.member-picker button{min-width:52px}.member-search-result{display:grid;gap:5px}.member-search-result p{margin:0}.member-search-result .button{justify-self:start}dialog#member-picker-dialog{width:min(640px,calc(100% - 28px));max-height:85vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 16px 55px #0003}dialog#member-picker-dialog::backdrop{background:#18231dcc}dialog#member-picker-dialog>.form-card{max-height:85vh;overflow:auto;border:0}dialog#member-picker-dialog .report-top{gap:16px}dialog#member-picker-dialog h2{margin:0;font-size:20px}
@@ -27,7 +27,13 @@
 
 [data-icon-clear][hidden]{display:none}
 
-.profile-link-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.profile-link-row>label:last-child{white-space:nowrap;align-self:center}
+.profile-link-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.profile-link-row>label:last-child{align-self:center}
+
+/* Keep checkbox controls beside the first line, with wrapped text on the right. */
+.check-row,.form-card>label.check-row,.consent-placeholder>label.check-row,.attachment-remove>.check-row{display:flex;align-items:flex-start;gap:.5rem;min-width:0;white-space:normal}
+.check-row>input[type=checkbox]{width:auto;flex:none;margin:.2em 0 0;padding:0}
+.check-row>span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:520px){.profile-link-row{grid-template-columns:minmax(0,1fr)}}
 
 /* KDDN illustrated introduction and board categories */
 .welcome-card{position:relative;isolation:isolate;overflow:hidden;min-height:330px;background:#40382e url('/images/kddn-intro.png') center 48%/cover no-repeat;color:#fffaf0}
