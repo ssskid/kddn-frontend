@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<div class="app-shell">
+  <header th:replace="~{fragments/shell :: header}"></header>
+  <main id="main" class="page-wrap narrow compose-page">
+    <a class="back-link" th:if="${replyParent != null}" th:href="@{/posts/{id}(id=${replyParent.id})}">← 원글</a>
+    <a class="back-link" th:unless="${replyParent != null}" href="/boards">← 게시판</a>
+    <div class="page-title compact">
+      <p class="eyebrow">KDDN POST</p>
+      <h1 th:text="${post != null ? '게시글 수정' : (replyParent != null ? '게시글 답글' : '글쓰기')}">글쓰기</h1>
+      <p>본문을 편집하고 수식·화학식과 이미지를 추가할 수 있습니다.</p>
+    </div>
+    <section th:if="${replyParent != null}" class="notice-card reply-context"><strong>답글 대상</strong><p th:text="${replyParent.title}"></p></section>
+    <div id="draft-notice" class="notice-card" th:attr="data-user=${viewerEmail}" role="status"><span>이 탭에 제목과 본문을 임시 보관합니다. 첨부파일은 다시 선택해야 합니다.</span> <button type="button" id="restore-draft" hidden>임시 내용 복원</button> <button type="button" id="clear-draft" hidden>임시 내용 지우기</button><p id="session-warning" hidden>장시간 사용하지 않아 로그인이 만료될 수 있습니다. 내용은 이 탭에 보관되며, 다시 로그인한 뒤 복원할 수 있습니다.</p></div>
+    <form id="post-compose-form" class="form-card" method="post" enctype="multipart/form-data" th:action="${post == null ? '/posts/new' : '/posts/' + post.id + '/edit'}">
+      <label th:if="${post == null and replyParent == null}">게시판
+        <select name="board" required><option th:each="board : ${boards}" th:value="${board.slug}" th:text="${board.title}" th:selected="${board.slug == boardSlug}"></option></select>
+      </label>
+      <input th:if="${replyParent != null}" type="hidden" name="board" th:value="${boardSlug}">
+      <input th:if="${replyParent != null}" type="hidden" name="parentPostId" th:value="${replyParent.id}">
+      <label>제목<input name="title" type="text" maxlength="200" th:value="${post != null ? post.title : (replyParent != null ? initialTitle : '')}" required></label>
+      <fieldset th:if="${viewerAdmin and replyParent == null and (post == null or post.parent_post_id == null)}" class="notice-card">
+        <legend>관리자 공지 설정</legend>
+        <label><input type="checkbox" name="notice" th:checked="${post != null and post.notice_set_at != null}"> 이 게시물을 목록 위에 공지로 표시</label>
+        <label>공지 종료일 (한국 시간)<input type="date" name="noticeEnd" th:value="${post != null ? post.notice_end_date : ''}"><small>비워두면 무기한입니다. 종료일 당일 자정까지 표시됩니다.</small></label>
+      </fieldset>
+      <div class="editor-field">
+        <label for="post-body">내용</label>
+        <textarea id="post-body" name="body" rows="12" required th:text="${post == null ? '' : post.body}"></textarea>
+        <p class="editor-hint">서식, 표, 글꼴을 도구 모음에서 고르세요. 수식·화학식은 도구 모음 옆 버튼으로 입력합니다.</p>
+      </div>
+      <div id="formula-tools" class="formula-tools" aria-label="수식 도구">
+        <button id="insert-math" class="button button-outline button-small" type="button">수식</button>
+        <button id="insert-chem" class="button button-outline button-small" type="button">화학식</button>
+      </div>
+      <section th:if="${post != null and !#lists.isEmpty(attachments)}" class="existing-attachments">
+        <h2>현재 이미지</h2>
+        <label th:each="image : ${attachments}" class="attachment-remove"><img th:src="@{/media/{id}(id=${image.id})}" alt="첨부 이미지 미리보기"><span><input type="checkbox" name="removeImage" th:value="${image.id}"> 이 이미지 제거</span></label>
+      </section>
+      <label>이미지 첨부<input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple><small>게시물당 최대 5장, 파일당 3 MiB, 긴 변 4096px</small></label>
+      <div class="form-actions"><a class="button button-outline" th:if="${replyParent != null}" th:href="@{/posts/{id}(id=${replyParent.id})}">취소</a><a class="button button-outline" th:unless="${replyParent != null}" href="/boards">취소</a><button id="post-save-button" class="button" type="submit">저장</button></div>
+      <p id="post-save-error" class="error-message" role="alert" hidden>본문을 입력해 주세요.</p>
+    </form>
+    <dialog id="formula-dialog" class="formula-dialog" aria-labelledby="formula-title">
+      <div class="formula-dialog-content">
+        <h2 id="formula-title">수식 입력</h2>
+        <label id="formula-label" for="formula-source">LaTeX 수식</label>
+        <textarea id="formula-source" rows="4" maxlength="2000"></textarea>
+        <p id="formula-example" class="muted"></p>
+        <div class="form-actions"><button id="formula-cancel" class="button button-outline" type="button">취소</button><button id="formula-insert" class="button" type="button">본문에 넣기</button></div>
+      </div>
+    </dialog>
+  </main>
+  <footer th:replace="~{fragments/shell :: footer}"></footer>
+  <script src="/vendor/ckeditor5/ckeditor5.umd.js" defer></script>
+  <script src="/vendor/ckeditor5/ko.umd.js" defer></script>
+  <script th:src="@{/js/plain-text-guard.js}" defer></script>
+  <script th:src="@{/js/post-editor.js}" defer></script>
+  <script th:src="@{/js/image-upload.js}" defer></script>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "kddn-browser-assets",
+  "private": true,
+  "description": "Pinned browser libraries vendored for the KDDN internal MVP",
+  "dependencies": {
+    "ckeditor5": "49.2.0",
+    "katex": "0.17.0"
+  }
+}

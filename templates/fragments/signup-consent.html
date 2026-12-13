@@ -1,0 +1,15 @@
+<fieldset xmlns:th="http://www.thymeleaf.org" th:fragment="fields" class="consent-placeholder">
+  <legend>가입 필수 확인</legend>
+  <label><input name="termsAccepted" th:checked="${termsAccepted == true}" type="checkbox" value="yes" required> (필수) 서비스 이용약관에 동의합니다.</label>
+  <p>서비스 이용과 회원의 권리·의무를 확인해 주세요.</p>
+  <a href="/terms" target="_blank" rel="noopener">이용약관 내용보기</a>
+  <label><input name="privacyAccepted" th:checked="${privacyAccepted == true}" type="checkbox" value="yes" required> (필수) 개인정보 수집 및 이용에 동의합니다.</label>
+  <details><summary>개인정보 수집 및 이용 내용보기</summary>
+    <dl><dt>수집 목적</dt><dd>회원 가입 및 관리, 로그인 인증과 서비스 제공</dd><dt>필수 수집 항목</dt><dd>이메일, 비밀번호(단방향 해시 저장), 닉네임</dd><dt>보유 기간</dt><dd>탈퇴 요청 후 복구를 위해 30일 보관한 뒤 정기 삭제합니다. 법령에 따른 보존이 필요한 경우는 해당 기간까지</dd></dl>
+    <p>동의를 거부할 수 있으며, 거부하면 회원 가입이 제한됩니다. 서비스 이용 과정에서 접속 기록 등이 별도로 처리될 수 있습니다.</p>
+  </details>
+  <a href="/privacy" target="_blank" rel="noopener">개인정보 처리방침 보기</a>
+  <div th:if="${foreignMailConsentEnabled}"><label><input name="foreignMailAccepted" th:checked="${foreignMailAccepted == true}" type="checkbox" value="yes" required> (필수) 개인정보 국외이전에 동의합니다.</label><p>이메일 인증 등의 메일 발송을 위해 Brevo SAS(잠정 표기)에 이메일 주소와 메일 내용을 이전합니다.</p><a href="/consent" target="_blank" rel="noopener">국외이전 동의 전문 보기</a><details><summary>국외이전 내용보기</summary><p style="white-space:pre-line" th:text="${foreignMailConsentNotice}"></p><p>동의를 거부할 수 있으며 거부 시 회원 가입이 제한됩니다.</p></details></div>
+  <label><input name="ageConfirmed" th:checked="${ageConfirmed == true}" type="checkbox" value="yes" required> (필수) 본인은 만 14세 이상입니다.</label>
+  <p>만 14세 이상만 가입할 수 있습니다. <a href="/consent" target="_blank" rel="noopener">가입 연령 안내 보기</a></p>
+</fieldset>

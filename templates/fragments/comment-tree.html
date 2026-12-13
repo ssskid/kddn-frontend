@@ -1,0 +1,33 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="tree(nodes, postId)">
+  <th:block th:each="comment : ${nodes}">
+    <article class="comment-card" th:classappend="${comment.deleted ? 'comment-deleted' : ''}" th:id="|comment-${comment.id}|">
+      <div class="comment-head"><strong><a th:if="${comment.author_id != null and !comment.deleted}" th:href="@{/members/{id}(id=${comment.author_id})}" th:text="${comment.author}"></a><span th:unless="${comment.author_id != null and !comment.deleted}" th:text="${comment.author}"></span></strong><time th:text="${comment.date}">작성 시각</time></div>
+      <p class="comment-body" th:text="${comment.body}">답글 내용</p>
+      <div class="comment-actions">
+        <details class="comment-disclosure" th:if="${comment.canEdit}">
+          <summary class="button button-outline button-small comment-action">수정</summary>
+          <form method="post" th:action="@{/comments/{id}/edit(id=${comment.id})}" class="comment-edit-form">
+            <label>수정할 내용<textarea name="body" rows="3" maxlength="5000" required th:text="${comment.body}"></textarea></label>
+            <small>일반 텍스트만 지원합니다. HTML 태그와 서식은 적용되지 않습니다.</small>
+            <button class="button button-small" type="submit">수정 저장</button>
+          </form>
+        </details>
+        <form th:if="${comment.canEdit}" method="post" th:action="@{/comments/{id}/delete(id=${comment.id})}" onsubmit="return confirm('이 답글을 삭제할까요? 하위 답글은 그대로 표시됩니다.')">
+          <button class="button button-outline button-small comment-action" type="submit">삭제</button>
+        </form>
+        <details class="comment-disclosure" th:if="${comment.canReply}">
+          <summary class="button button-outline button-small comment-action">답글 달기</summary>
+          <form method="post" th:action="@{/posts/{id}/comments(id=${postId})}" class="comment-reply-form">
+            <input type="hidden" name="parentCommentId" th:value="${comment.id}">
+            <label>답글<textarea name="body" rows="3" maxlength="5000" required></textarea></label>
+            <small>일반 텍스트만 지원합니다. HTML 태그와 서식은 적용되지 않습니다.</small>
+            <button class="button button-small" type="submit">답글 등록</button>
+          </form>
+        </details>
+      </div>
+      <div class="comment-children" th:if="${!#lists.isEmpty(comment.children)}">
+        <th:block th:replace="~{fragments/comment-tree :: tree(${comment.children}, ${postId})}"></th:block>
+      </div>
+    </article>
+  </th:block>
+</th:block>

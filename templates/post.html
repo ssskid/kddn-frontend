@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<div class="app-shell">
+  <header th:replace="~{fragments/shell :: header}"></header>
+  <main id="main" class="page-wrap post-page">
+    <p class="notice-card" th:if="${message}" th:text="${message}"></p>
+    <a class="back-link" th:href="@{/boards/{slug}(slug=${post.board_slug})}">← 목록으로</a>
+    <article class="article-card post-content" th:classappend="${post.deleted ? 'article-deleted' : ''}" th:attr="data-post-id=${post.id}">
+      <p th:if="${parentPost != null}" class="reply-parent-link"><span aria-hidden="true">ㄴ</span> 원글: <a th:href="@{/posts/{id}(id=${parentPost.id})}" th:text="${parentPost.title}">원글로 이동</a></p>
+      <span class="post-board" th:text="${post.board_title}"></span>
+      <h1 th:text="${post.title}"></h1>
+      <div class="article-meta"><a th:if="${post.author_id != null and !post.deleted}" th:href="@{/members/{id}(id=${post.author_id})}" th:text="${post.author}"></a><span th:unless="${post.author_id != null and !post.deleted}" th:text="${post.author}"></span> · <span th:text="${post.date}"></span></div>
+      <div class="article-body deleted-post-notice" th:if="${post.deleted}">삭제된 게시물입니다</div>
+      <div class="article-body ck-content rich-content" th:if="${!post.deleted and post.content_format == 'HTML'}" th:utext="${post.body}"></div>
+      <div class="article-body" th:if="${!post.deleted and post.content_format != 'HTML'}"><p th:text="${post.body}"></p></div>
+      <div class="attachment-gallery" th:if="${!#lists.isEmpty(attachments)}"><img th:each="image : ${attachments}" th:src="@{/media/{id}(id=${image.id})}" alt="게시물 첨부 이미지" loading="lazy"></div>
+      <div class="article-actions">
+        <a th:if="${!post.deleted}" class="quiet-link" th:href="@{/posts/{id}/report(id=${post.id})}">신고</a>
+        <a th:if="${!post.deleted and canCompose}" class="button button-small" th:href="@{/posts/{id}/reply(id=${post.id})}">게시글 답글</a>
+        <span th:if="${!post.deleted and !canCompose}" class="button button-small button-disabled" aria-disabled="true" th:title="|작성 가능 시각 ${writeAvailableAt}|">게시글 답글 대기</span>
+        <a th:if="${canEdit and !post.deleted}" class="button button-small" th:href="@{/posts/{id}/edit(id=${post.id})}">글 수정</a>
+        <form th:if="${canEdit and !post.deleted}" method="post" th:action="@{/posts/{id}/delete(id=${post.id})}" onsubmit="return confirm('게시글과 직접 달린 답글을 숨길까요? 하위 대댓글은 보존됩니다.')"><button class="button button-outline button-small" type="submit">글 삭제</button></form>
+      </div>
+    </article>
+
+    <section class="section-block post-conversation" th:if="${#lists.size(postConversation) > 1}" aria-labelledby="conversation-title">
+      <div class="section-heading"><div><p class="eyebrow">THREAD</p><h2 id="conversation-title">전체 대화</h2></div></div>
+      <ol class="post-conversation-tree">
+        <li th:each="item : ${postConversation}" th:classappend="${item.current ? 'conversation-current' : (item.state == 'HIDDEN' ? 'conversation-hidden' : '')}" th:style="|--thread-depth: ${item.reply_depth}|">
+          <span class="conversation-branch" aria-hidden="true" th:if="${item.reply_depth > 0}">ㄴ</span>
+          <div class="conversation-entry">
+            <div class="conversation-title-line">
+              <span class="conversation-level" th:if="${item.reply_depth > 0}" th:text="|답글 ${item.reply_depth}단계|">답글</span>
+              <strong th:if="${item.current}" th:text="${item.title}">현재 글</strong>
+              <span th:if="${item.state == 'HIDDEN'}" th:text="${item.title}">숨김 처리된 게시물입니다</span>
+              <a th:if="${!item.current and item.state != 'HIDDEN'}" th:href="@{/posts/{id}(id=${item.id})}" th:text="${item.title}">대화 글</a>
+            </div>
+            <p class="conversation-parent" th:if="${item.parent_post_id != null}">부모 글: <a th:href="@{/posts/{id}(id=${item.parent_post_id})}" th:text="${item.parent_title}">부모 글 보기</a></p>
+            <small th:if="${item.state != 'HIDDEN'}"><span th:text="${item.author}">작성자</span> · <time th:text="${item.date}">작성 시각</time></small>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="comments" class="section-block comments">
+      <div class="section-heading"><div><p class="eyebrow">DISCUSSION</p><h2>답글 <span class="comment-total" th:text="${commentCount}">0</span></h2></div></div>
+      <details class="root-reply" th:if="${!post.deleted}">
+        <summary class="button">글에 답글 달기</summary>
+        <form method="post" th:action="@{/posts/{id}/comments(id=${post.id})}" class="form-card comment-compose">
+          <label>답글<textarea name="body" rows="4" maxlength="5000" required></textarea></label>
+          <small>일반 텍스트만 지원합니다. HTML 태그와 서식은 적용되지 않습니다.</small>
+          <button class="button" type="submit">답글 등록</button>
+        </form>
+      </details>
+      <div id="comment-list" class="comment-list" th:if="${!#lists.isEmpty(comments)}">
+        <th:block th:replace="~{fragments/comment-tree :: tree(${comments}, ${post.id})}"></th:block>
+      </div>
+      <p class="empty-state" th:if="${#lists.isEmpty(comments)}">아직 답글이 없습니다. 첫 답글을 남겨 보세요.</p>
+    </section>
+  </main>
+  <footer th:replace="~{fragments/shell :: footer}"></footer>
+</div>
+
+<script th:if="${post.content_format == 'HTML'}" src="/vendor/katex/katex.min.js" defer></script>
+<script th:if="${post.content_format == 'HTML'}" src="/vendor/katex/mhchem.min.js" defer></script>
+<script th:if="${post.content_format == 'HTML'}" src="/vendor/katex/auto-render.min.js" defer></script>
+<script th:if="${post.content_format == 'HTML'}" th:src="@{/js/math-render.js}" defer></script>
+<script th:src="@{/js/post-read-state.js}" defer></script>
+<script th:src="@{/js/plain-text-guard.js}" defer></script>
+</body>
+</html>
