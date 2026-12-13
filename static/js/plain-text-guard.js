@@ -17,3 +17,9 @@
     field.focus();
   }, true);
 })();
+// Confirmation prompts for delete forms (replaces inline onsubmit so CSP can forbid inline script).
+document.addEventListener('submit', event => {
+  const form = event.target;
+  if (!(form instanceof HTMLFormElement) || !form.dataset.confirm) return;
+  if (!window.confirm(form.dataset.confirm)) event.preventDefault();
+});

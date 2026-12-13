@@ -21,7 +21,7 @@
         <a th:if="${!post.deleted and canCompose}" class="button button-small" th:href="@{/posts/{id}/reply(id=${post.id})}">게시글 답글</a>
         <span th:if="${!post.deleted and !canCompose}" class="button button-small button-disabled" aria-disabled="true" th:title="|작성 가능 시각 ${writeAvailableAt}|">게시글 답글 대기</span>
         <a th:if="${canEdit and !post.deleted}" class="button button-small" th:href="@{/posts/{id}/edit(id=${post.id})}">글 수정</a>
-        <form th:if="${canEdit and !post.deleted}" method="post" th:action="@{/posts/{id}/delete(id=${post.id})}" onsubmit="return confirm('게시글과 직접 달린 답글을 숨길까요? 하위 대댓글은 보존됩니다.')"><button class="button button-outline button-small" type="submit">글 삭제</button></form>
+        <form th:if="${canEdit and !post.deleted}" method="post" th:action="@{/posts/{id}/delete(id=${post.id})}" data-confirm="게시글과 직접 달린 답글을 숨길까요? 하위 대댓글은 보존됩니다."><button class="button button-outline button-small" type="submit">글 삭제</button></form>
       </div>
     </article>
 

@@ -12,7 +12,7 @@
             <button class="button button-small" type="submit">수정 저장</button>
           </form>
         </details>
-        <form th:if="${comment.canEdit}" method="post" th:action="@{/comments/{id}/delete(id=${comment.id})}" onsubmit="return confirm('이 답글을 삭제할까요? 하위 답글은 그대로 표시됩니다.')">
+        <form th:if="${comment.canEdit}" method="post" th:action="@{/comments/{id}/delete(id=${comment.id})}" data-confirm="이 답글을 삭제할까요? 하위 답글은 그대로 표시됩니다.">
           <button class="button button-outline button-small comment-action" type="submit">삭제</button>
         </form>
         <details class="comment-disclosure" th:if="${comment.canReply}">
