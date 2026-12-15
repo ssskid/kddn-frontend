@@ -62,8 +62,8 @@
 @media (max-width:700px) { .site-footer { width:100%; padding:22px 16px 88px; } }
 
 /* Preserve the supplied free-board icon dimensions, including on mobile. */
-.board-icon.board-icon-free{width:42px;height:34px;border-radius:0;background:transparent}
-.board-icon-free img{width:42px;height:34px;object-fit:contain}
+.board-icon.board-icon-free{width:32px;height:32px;border-radius:0;background:transparent}
+.board-icon-free img{width:32px;height:32px;object-fit:cover}
 .site-footer{gap:24px;overflow-wrap:anywhere}
 .site-footer>div,.site-footer nav{min-width:0}
 .site-footer>div{flex:1}
@@ -72,3 +72,6 @@
 .consent-placeholder input[type=checkbox]{width:auto;padding:0;vertical-align:middle}
 .cf-turnstile{max-width:100%}
 @media(max-width:760px){.site-footer nav{flex:auto}}
+
+.brand-logo{display:block;width:104px;height:34px;object-fit:contain;}
+@media(max-width:760px){.brand-logo{width:96px;height:32px}}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<div class="app-shell">
+  <header th:replace="~{fragments/shell :: header}"></header>
+  <main id="main" class="page-wrap narrow">
+    <article class="article-card">
+      <p class="eyebrow">JOIN KDDN</p>
+      <h1>가입 신청을 접수했습니다</h1>
+      <p>보내드린 이메일의 확인 링크를 열어 이메일 인증을 완료해 주세요. 인증이 끝나면 가입이 완료됩니다.</p>
+      <p>KDDN에 찾아와 주셔서 감사합니다. 게시판에서 다시 만나 뵙기를 기대하겠습니다.</p>
+      <p class="muted">— KDDN 관리자 일동</p>
+      <div class="form-actions"><a class="button button-outline" href="/">홈으로</a></div>
+    </article>
+  </main>
+  <footer th:replace="~{fragments/shell :: footer}"></footer>
+  <nav th:replace="~{fragments/shell :: mobile-dock}"></nav>
+</div>
+</body>
+</html>

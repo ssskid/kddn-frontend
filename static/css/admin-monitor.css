@@ -1,0 +1,14 @@
+/* Administrator live call monitor */
+.monitor-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.monitor-toolbar h2 { margin:0; flex:1 1 auto; }
+.monitor-units { display:flex; gap:.25rem; }
+.monitor-units .button.is-active { background:var(--panel-head,#3E5230); border-color:var(--accent,#C9B26B); color:var(--ink-strong,#E9E4CF); }
+.monitor-legend { display:flex; flex-wrap:wrap; gap:.35rem 1rem; margin:.75rem 0 .5rem; font-size:.9rem; }
+.monitor-legend label { display:inline-flex; align-items:center; gap:.35rem; cursor:pointer; }
+.monitor-legend .swatch { display:inline-block; width:14px; height:3px; }
+.monitor-legend .value { font-variant-numeric:tabular-nums; color:var(--ink-strong,#E9E4CF); }
+.monitor-canvas-wrap { position:relative; width:100%; border:1px solid var(--line-soft,#4A5638); background:#232a1d; }
+.monitor-canvas-wrap canvas { display:block; width:100%; height:320px; }
+.monitor-status { margin:.5rem 0 0; font-size:.85rem; }
+#monitor-runtime dd { font-variant-numeric:tabular-nums; }
+@media (max-width:640px) { .monitor-canvas-wrap canvas { height:220px; } }

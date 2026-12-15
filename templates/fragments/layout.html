@@ -1,4 +1,23 @@
 <!doctype html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head th:fragment="head(title)"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f7f7f4"><title th:text="|${title} · KDDN|">KDDN</title><link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/discussion.css"><link th:if="${editorAssets}" rel="stylesheet" href="/vendor/ckeditor5/ckeditor5.css"><link th:if="${mathAssets}" rel="stylesheet" href="/vendor/katex/katex.min.css"></head>
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3E5230">
+  <title th:text="${title == '홈' ? 'KDDN | 한국 데이 오브 디피트 팬 커뮤니티' : 'KDDN | 한국 데이 오브 디피트 팬 커뮤니티 · ' + title}">KDDN | 한국 데이 오브 디피트 팬 커뮤니티</title>
+  <meta name="description" th:content="${seoDescription}">
+  <meta name="robots" th:content="${seoIndexable == true ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'}">
+  <meta property="og:site_name" content="KDDN">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" th:content="${title == '홈' ? 'KDDN | 한국 데이 오브 디피트 팬 커뮤니티' : 'KDDN | 한국 데이 오브 디피트 팬 커뮤니티 · ' + title}">
+  <meta property="og:description" th:content="${seoDescription}">
+  <meta property="og:url" th:if="${seoIndexable == true}" th:content="${seoCanonical}">
+  <link rel="canonical" th:if="${seoIndexable == true}" th:href="${seoCanonical}">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/discussion.css">
+  <link rel="stylesheet" href="/css/theme-olive.css">
+  <link th:if="${editorAssets}" rel="stylesheet" href="/vendor/ckeditor5/ckeditor5.css">
+  <link th:if="${mathAssets}" rel="stylesheet" href="/vendor/katex/katex.min.css">
+</head>
 </html>

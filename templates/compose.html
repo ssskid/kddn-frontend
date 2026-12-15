@@ -20,7 +20,14 @@
       </label>
       <input th:if="${replyParent != null}" type="hidden" name="board" th:value="${boardSlug}">
       <input th:if="${replyParent != null}" type="hidden" name="parentPostId" th:value="${replyParent.id}">
-      <label>제목<input name="title" type="text" maxlength="200" th:value="${post != null ? post.title : (replyParent != null ? initialTitle : '')}" required></label>
+      <div class="title-with-tag">
+        <label class="post-tag-field">말머리
+          <select id="post-tag" name="tag" required>
+            <th:block th:each="entry : ${boardTags}"><option th:each="tag : ${entry.value}" th:value="${tag.name()}" th:text="${tag.name()}" th:attr="data-board=${entry.key},data-admin-only=${tag.restricted()}" th:selected="${entry.key == boardSlug and tag.name() == currentTag}"></option></th:block>
+          </select>
+        </label>
+        <label class="post-title-field">제목<input name="title" type="text" maxlength="200" th:value="${post != null ? titleText : (replyParent != null ? initialTitle : '')}" required></label>
+      </div>
       <fieldset th:if="${viewerAdmin and replyParent == null and (post == null or post.parent_post_id == null)}" class="notice-card">
         <legend>관리자 공지 설정</legend>
         <label class="check-row"><input type="checkbox" name="notice" th:checked="${post != null and post.notice_set_at != null}"><span>이 게시물을 목록 위에 공지로 표시</span></label>
@@ -59,6 +66,7 @@
   <script th:src="@{/js/plain-text-guard.js}" defer></script>
   <script th:src="@{/js/post-editor.js}" defer></script>
   <script th:src="@{/js/image-upload.js}" defer></script>
+  <script th:src="@{/js/compose-tags.js}" defer></script>
 </div>
 </body>
 </html>

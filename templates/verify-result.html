@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<div class="app-shell">
+  <header th:replace="~{fragments/shell :: header}"></header>
+  <main id="main" class="page-wrap narrow">
+    <div class="page-title compact"><p class="eyebrow">EMAIL VERIFICATION</p><h1>이메일 확인</h1></div>
+    <div class="notice-card" th:classappend="${verified} ? 'notice-success' : 'notice-warning'">
+      <strong th:text="${verified} ? '이메일 인증 완료' : '이메일을 확인하지 못했습니다'">이메일 확인 결과</strong>
+      <p th:text="${message}">처리 결과</p>
+    </div>
+    <p class="notice-card" th:if="${verified and cooldownHours == 0}">이메일 인증이 완료되었습니다. 로그인하면 글과 댓글을 바로 작성할 수 있습니다.</p>
+    <p class="notice-card" th:if="${verified and cooldownHours > 0}" th:text="|이메일 인증 후 ${cooldownHours}시간이 지나면 글과 댓글을 작성할 수 있습니다.|"></p>
+    <a class="button" th:if="${verified}" href="/login">로그인</a>
+    <a class="button button-outline" th:unless="${verified}" href="/register">가입 화면으로 돌아가기</a>
+  </main>
+  <footer th:replace="~{fragments/shell :: footer}"></footer>
+  <nav th:replace="~{fragments/shell :: mobile-dock}"></nav>
+</div>
+</body>
+</html>
