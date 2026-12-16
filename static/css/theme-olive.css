@@ -279,3 +279,6 @@ dialog#member-picker-dialog,.formula-dialog{border-radius:0;border-color:var(--l
   .admin-table-wrap .board-table.admin-table td{display:table-cell;border-bottom:1px solid var(--line-soft);padding:6px 7px}
   .admin-table-wrap .board-table.admin-table tbody tr:last-child td{border-bottom:0}
 }
+/* admin pagination (20261216-0705): text items such as "1 / 1", prev/next stay on one line */
+.page-wrap.admin-page .pagination{flex-wrap:nowrap;justify-content:center;margin:16px auto;max-width:100%}
+.page-wrap.admin-page .pagination a,.page-wrap.admin-page .pagination span{width:auto;min-width:30px;padding:0 10px;white-space:nowrap}

@@ -47,6 +47,7 @@
         <label th:each="image : ${attachments}" class="attachment-remove"><img th:src="@{/media/{id}(id=${image.id})}" alt="첨부 이미지 미리보기"><span class="check-row"><input type="checkbox" name="removeImage" th:value="${image.id}"><span>이 이미지 제거</span></span></label>
       </section>
       <label>이미지 첨부<input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple><small>게시물당 최대 5장, 파일당 3 MiB, 긴 변 4096px</small></label>
+      <th:block th:if="${fileBoards != null and fileBoards != ''}"><fieldset th:replace="~{fragments/files :: field(${fileBoards}, ${post != null ? post.board_slug : boardSlug}, ${existingFiles})}"></fieldset></th:block>
       <div class="form-actions"><a class="button button-outline" th:if="${replyParent != null}" th:href="@{/posts/{id}(id=${replyParent.id})}">취소</a><a class="button button-outline" th:unless="${replyParent != null}" href="/boards">취소</a><button id="post-save-button" class="button" type="submit">저장</button></div>
       <p id="post-save-error" class="error-message" role="alert" hidden>본문을 입력해 주세요.</p>
     </form>
@@ -67,6 +68,7 @@
   <script th:src="@{/js/post-editor.js}" defer></script>
   <script th:src="@{/js/image-upload.js}" defer></script>
   <script th:src="@{/js/compose-tags.js}" defer></script>
+  <script th:src="@{/js/archive-upload.js}" defer></script>
 </div>
 </body>
 </html>

@@ -15,6 +15,7 @@
       <div class="article-body deleted-post-notice" th:if="${post.deleted}">삭제된 게시물입니다</div>
       <div class="article-body ck-content rich-content" th:if="${!post.deleted and post.content_format == 'HTML'}" th:utext="${post.body}"></div>
       <div class="article-body" th:if="${!post.deleted and post.content_format != 'HTML'}"><p th:text="${post.body}"></p></div>
+      <section th:replace="~{fragments/files :: box(${archiveFiles}, ${canReport})}"></section>
       <div class="attachment-gallery" th:if="${!#lists.isEmpty(attachments)}"><img th:each="image : ${attachments}" th:src="@{/media/{id}(id=${image.id})}" th:classappend="${screenshotBoard ? 'screenshot-detail-image' : ''}" th:alt="${screenshotBoard ? '스크린샷 미리보기' : '게시물 첨부 이미지'}" loading="lazy"></div>
       <div class="article-actions">
         <a th:if="${!post.deleted and canReport}" class="quiet-link" th:href="@{/posts/{id}/report(id=${post.id})}">신고</a>

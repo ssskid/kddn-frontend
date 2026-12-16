@@ -7,7 +7,45 @@
     <div th:replace="~{fragments/shell :: prototype-note}"></div>
     <section class="welcome-card"><div class="welcome-content"><p class="eyebrow">KDDN · SINCE WE PLAYED TOGETHER</p><h1>Korea Day of Defeat<br>fan Network</h1><p class="welcome-korean">한국 데이 오브 디피트 팬 네트워크</p><p>함께 즐겼던 추억을 나누고, 다시 만난 이야기를 이어가는 곳.</p><a class="button" href="/boards">게시판 둘러보기 <span aria-hidden="true">→</span></a></div></section>
     <section class="section-block"><div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>게시판</h2></div><a href="/boards" class="text-link">전체 보기 →</a></div><div class="board-grid"><a class="board-card" th:each="board : ${boards}" th:href="@{/boards/{slug}(slug=${board.slug})}"><span class="board-icon" th:classappend="${board.slug == 'free'} ? 'board-icon-free'" aria-hidden="true"><img width="32" height="32" th:src="@{/images/boards/{filename}(filename=${board.slug + (board.slug == 'free' ? '.png' : '.svg')})}" alt=""></span><span><strong th:text="${board.title}">게시판</strong><small th:text="${board.description}">설명</small></span><span class="arrow" aria-hidden="true">↗</span></a></div></section>
-    <section class="section-block"><div class="section-heading"><div><p class="eyebrow">COMMUNITY</p><h2>최근 이야기</h2></div><a href="/boards/free" class="text-link">더 보기 →</a></div><div class="post-list"><a class="post-row" th:each="post : ${posts}" th:href="@{/posts/{id}(id=${post.id})}"><span class="post-board" th:text="${post.board}">게시판</span><span class="post-copy"><strong th:text="${post.title}">제목</strong><small><span th:text="${post.author}">작성자</span> · <span th:text="${post.date}">시각</span></small></span><span class="comment-count" th:text="${post.comments}">0</span></a></div></section>
+    <div class="home-columns">
+      <section class="section-block classic-panel home-new-posts" aria-labelledby="home-new-posts-title">
+        <div class="classic-panel-head"><h2 id="home-new-posts-title">자유게시판 새 글</h2><a href="/boards/free" class="text-link">더 보기 →</a></div>
+        <ul class="simple-post-list" th:if="${!#lists.isEmpty(freePosts)}">
+          <li th:each="p : ${freePosts}"><a th:href="@{/posts/{id}(id=${p.id})}" th:text="${p.title}">제목</a><span class="new-badge" th:if="${p.fresh}" aria-label="새 글">N</span><time th:text="${p.day}">12.16</time></li>
+        </ul>
+        <p class="empty-state" th:if="${#lists.isEmpty(freePosts)}">아직 새 글이 없습니다.</p>
+      </section>
+      <section class="section-block classic-panel home-screenshots" aria-labelledby="home-shots-title">
+        <div class="classic-panel-head"><h2 id="home-shots-title">최근 스크린샷</h2><a href="/boards/screenshots" class="text-link">더 보기 →</a></div>
+        <div class="screenshot-grid home-shot-grid" th:if="${!#lists.isEmpty(recentScreenshots)}"><a class="screenshot-card" th:each="shot : ${recentScreenshots}" th:href="@{/posts/{id}(id=${shot.id})}"><img th:src="@{/media/{id}(id=${shot.preview_id})}" alt="스크린샷 미리보기" loading="lazy"><strong th:text="${shot.title}">제목</strong></a></div>
+        <p class="empty-state" th:if="${#lists.isEmpty(recentScreenshots)}">아직 스크린샷이 없습니다.</p>
+      </section>
+    </div>
+    <section class="section-block classic-panel dod-servers" aria-labelledby="dod-servers-title">
+      <div class="classic-panel-head"><h2 id="dod-servers-title">Day of Defeat 서버 <small>(한국 기준)</small></h2><span class="dod-updated" th:if="${dodServers.enabled and dodServers.updatedAt != ''}" th:text="|${dodServers.updatedAt} 갱신|">갱신</span></div>
+      <p class="empty-state" th:if="${!dodServers.enabled or dodServers.message != ''}" th:text="${dodServers.message}">서버 목록을 준비하고 있습니다.</p>
+      <div class="dod-tabs" th:if="${dodServers.enabled and !#lists.isEmpty(dodServers.tabs)}">
+        <th:block th:each="tab, it : ${dodServers.tabs}">
+          <input class="dod-tab-input" type="radio" name="dod-tab" th:id="|dod-tab-${tab.id}|" th:checked="${it.first}">
+          <label class="dod-tab-label" th:for="|dod-tab-${tab.id}|" th:text="${tab.label}">탭</label>
+        </th:block>
+        <div class="dod-tab-panel" th:each="tab : ${dodServers.tabs}" th:id="|dod-panel-${tab.id}|">
+          <table class="classic-table dod-table" th:if="${!#lists.isEmpty(tab.servers)}">
+            <caption class="visually-hidden" th:text="|${tab.label} 서버, 핑 낮은 순 상위 10개|">서버 목록</caption>
+            <thead><tr><th scope="col">서버</th><th scope="col">맵</th><th scope="col" class="numeric-column">인원</th><th scope="col" class="numeric-column">핑</th><th scope="col">입장</th></tr></thead>
+            <tbody><tr th:each="s : ${tab.servers}">
+              <td class="dod-name"><span th:if="${s.locked}" class="dod-lock" title="비밀번호 서버" aria-label="비밀번호 서버">🔒</span><span th:text="${s.name}">서버 이름</span></td>
+              <td class="dod-map" th:text="${s.map}">dod_avalanche</td>
+              <td class="numeric-column" th:text="|${s.players}/${s.maxPlayers}|">0/32</td>
+              <td class="numeric-column"><span class="dod-ping" th:classappend="${s.pingClass}" th:text="|${s.ping}ms|">100ms</span></td>
+              <td><a class="button button-small dod-join" th:href="${s.connectUrl}" rel="nofollow" th:aria-label="|${s.name} 입장|">입장</a></td>
+            </tr></tbody>
+          </table>
+          <p class="empty-state" th:if="${#lists.isEmpty(tab.servers)}">지금 응답하는 서버가 없습니다.</p>
+        </div>
+      </div>
+      <p class="dod-note">핑은 KDDN 서버(한국)에서 잰 값이며 10분마다 갱신합니다. 서버 목록 출처: Steam. '입장'은 Steam이 설치된 PC에서 게임을 바로 실행합니다.</p>
+    </section>
   </main>
   <footer th:replace="~{fragments/shell :: footer}"></footer>
   <nav th:replace="~{fragments/shell :: mobile-dock}"></nav>
