@@ -5,18 +5,16 @@
 <section th:fragment="box(files, signedIn)" class="dl-box" th:if="${!#lists.isEmpty(files)}" aria-label="첨부파일">
   <div class="dl-box-head"><span>첨부파일</span> <em th:text="|${#lists.size(files)}개|">1개</em></div>
   <ul class="dl-list">
-    <li th:each="f : ${files}" class="dl-item" th:classappend="${f.warning != null} ? 'dl-caution'">
+    <li th:each="f : ${files}" class="dl-item">
       <img class="dl-icon" th:src="@{/images/files/{n}.svg(n=${f.icon})}" width="16" height="16" th:alt="${f.ext}">
       <a th:if="${signedIn}" class="dl-name" th:href="@{/files/{id}(id=${f.id})}" th:text="${f.name}" rel="nofollow" download>file.zip</a>
       <span th:unless="${signedIn}" class="dl-name" th:text="${f.name}">file.zip</span>
       <span class="dl-meta"><span th:text="${f.size}">1.0 MB</span><span class="dl-sep">|</span>다운 <b th:text="${f.downloads}">0</b></span>
       <a th:unless="${signedIn}" class="dl-login" href="/login">로그인 후 받기</a>
       <details class="dl-hash"><summary>SHA-256</summary><code th:text="${f.sha256}">hash</code></details>
-      <p class="dl-warning" th:if="${f.warning != null}" th:text="${f.warning}">경고</p>
       <div th:if="${f.previewable}" class="dl-preview-wrap"><img class="dl-preview" th:src="@{/files/{id}/preview(id=${f.id})}" th:alt="|${f.name} 미리보기|" loading="lazy"></div>
     </li>
   </ul>
-  <p class="dl-foot">올릴 때 형식 확인과 백신(ClamAV) 검사를 거쳤지만 완전하지 않습니다. 받은 파일은 직접 한 번 더 검사하세요.</p>
 </section>
 
 <!-- 재사용 조각: 글쓰기 화면 파일 첨부 칸. data-boards 의 게시판을 고를 때만 보인다. -->
@@ -28,7 +26,7 @@
     <label th:each="f : ${existing}" class="check-row"><input type="checkbox" name="removeFile" th:value="${f.id}"><img th:src="@{/images/files/{n}.svg(n=${f.icon})}" width="16" height="16" alt=""> <span th:text="|${f.name} (${f.size}) 제거|">파일 제거</span></label>
   </div>
   <label>파일 선택<input type="file" name="files" multiple></label>
-  <small th:text="|확장자 제한은 없습니다. 파일당 ${fileLimits.perFile}, 글당 ${fileLimits.perPost}개, 한 번에 ${fileLimits.perUpload}, 하루 ${fileLimits.daily}까지. 올리면 형식 확인과 백신 검사를 합니다. 암호 압축은 올릴 수 없습니다.|">안내</small>
+  <small th:text="|확장자 제한은 없습니다. 파일당 ${fileLimits.perFile}, 글당 ${fileLimits.perPost}개, 한 번에 ${fileLimits.perUpload}, 하루 ${fileLimits.daily}까지. 암호가 걸린 압축 파일은 올릴 수 없습니다.|">안내</small>
   <p id="archive-file-status" aria-live="polite"></p>
 </fieldset>
 </body>

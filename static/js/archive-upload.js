@@ -36,6 +36,6 @@
     });
     if (!problem && maxTotal && total > maxTotal) problem = '한 번에 올리는 합계는 ' + mb(maxTotal) + '까지입니다.';
     if (problem) { input.value = ''; status.textContent = problem; return; }
-    status.textContent = files.length ? files.length + '개, 합계 ' + mb(total) + ' 선택. 저장하면 서버에서 형식 확인과 백신 검사를 합니다.' : '';
+    status.textContent = files.length ? files.length + '개, 합계 ' + mb(total) + ' 선택.' : '';
   });
 })();
