@@ -66,9 +66,9 @@
   <footer th:replace="~{fragments/shell :: footer}"></footer>
 </div>
 
-<script th:if="${post.content_format == 'HTML'}" src="/vendor/katex/katex.min.js" defer></script>
-<script th:if="${post.content_format == 'HTML'}" src="/vendor/katex/mhchem.min.js" defer></script>
-<script th:if="${post.content_format == 'HTML'}" src="/vendor/katex/auto-render.min.js" defer></script>
+<script th:if="${post.content_format == 'HTML'}" th:src="@{/vendor/katex/katex.min.js}" defer></script>
+<script th:if="${post.content_format == 'HTML'}" th:src="@{/vendor/katex/mhchem.min.js}" defer></script>
+<script th:if="${post.content_format == 'HTML'}" th:src="@{/vendor/katex/auto-render.min.js}" defer></script>
 <script th:if="${post.content_format == 'HTML'}" th:src="@{/js/math-render.js}" defer></script>
 <script th:src="@{/js/plain-text-guard.js}" defer></script>
 </body>

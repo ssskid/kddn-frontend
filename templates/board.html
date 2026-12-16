@@ -19,7 +19,7 @@
             <td class="post-number numeric-column" th:text="${totalPosts - ((currentPage - 1) * 30) - row.index}">1</td>
             <td class="post-title-column">
               <div class="board-title-line">
-                <img th:if="${post.active_notice}" src="/images/notice-megaphone.svg" width="32" height="32" alt="공지">
+                <img th:if="${post.active_notice}" th:src="@{/images/notice-megaphone.svg}" width="32" height="32" alt="공지">
                 <span th:if="${post.parent_post_id != null}" class="post-reply-mark" aria-label="게시글 답글">ㄴ</span>
                 <img th:if="${post['file_icon'] != null}" class="file-kind-icon" th:src="@{/images/files/{n}.svg(n=${post.file_icon})}" width="16" height="16" th:alt="|${post.file_ext} 파일|" th:title="|${post.file_ext} 파일 ${post.file_count}개|">
                 <a class="board-title-link" th:href="@{/posts/{id}(id=${post.id})}">
@@ -59,6 +59,6 @@
   <footer th:replace="~{fragments/shell :: footer}"></footer>
   <nav th:replace="~{fragments/shell :: mobile-dock}"></nav>
 </div>
-<script defer src="/js/board-times.js"></script>
+<script defer th:src="@{/js/board-times.js}"></script>
 </body>
 </html>

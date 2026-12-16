@@ -36,7 +36,7 @@
 @media(max-width:520px){.profile-link-row{grid-template-columns:minmax(0,1fr)}}
 
 /* KDDN illustrated introduction and board categories */
-.welcome-card{position:relative;isolation:isolate;overflow:hidden;min-height:330px;background:#40382e url('/images/kddn-intro.png') center 48%/cover no-repeat;color:#fffaf0}
+.welcome-card{position:relative;isolation:isolate;overflow:hidden;min-height:330px;background:#40382e url('/images/kddn-intro.webp') center 48%/cover no-repeat;color:#fffaf0}
 .welcome-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(26,28,22,.90) 0%,rgba(30,30,24,.77) 43%,rgba(30,30,24,.14) 100%)}
 .welcome-card .welcome-content{max-width:600px}.welcome-card .eyebrow{color:#d1d9bb;letter-spacing:.12em}.welcome-card h1{font-size:clamp(29px,3.4vw,45px);line-height:1.14;letter-spacing:-.025em;color:#fffaf0;text-wrap:balance}.welcome-card .welcome-korean{font-size:16px;font-weight:700;color:#f3e8d4}.welcome-card .welcome-content>p:not(.eyebrow):not(.welcome-korean){color:#e5ded0}.welcome-card .button{background:#728365;border-color:#a7b69a}.welcome-card .button:hover{background:#5b704f}.board-icon{overflow:hidden;flex-shrink:0}.board-icon img{width:100%;height:100%;display:block;object-fit:cover}
 @media(max-width:760px){.welcome-card{min-height:310px;background-position:62% center}.welcome-card:before{background:linear-gradient(90deg,rgba(26,28,22,.91),rgba(30,30,24,.69) 67%,rgba(30,30,24,.35))}.welcome-card h1{font-size:clamp(26px,7.2vw,35px)}.welcome-card .welcome-korean{font-size:14px}}
