@@ -4,7 +4,6 @@
 <body><div class="app-shell"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://www.kddn.net/","name":"KDDN","alternateName":"Korean Day of Defeat fan Network"}</script>
   <header th:replace="~{fragments/shell :: header}"></header>
   <main id="main" class="page-wrap home-page">
-    <div th:replace="~{fragments/shell :: prototype-note}"></div>
     <section class="welcome-card"><div class="welcome-content"><p class="eyebrow">KDDN · SINCE WE PLAYED TOGETHER</p><h1>Korea Day of Defeat<br>fan Network</h1><p class="welcome-korean">한국 데이 오브 디피트 팬 네트워크</p><p>함께 즐겼던 추억을 나누고, 다시 만난 이야기를 이어가는 곳.</p><a class="button" href="/boards">게시판 둘러보기 <span aria-hidden="true">→</span></a></div></section>
     <section class="section-block"><div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>게시판</h2></div><a href="/boards" class="text-link">전체 보기 →</a></div><div class="board-grid"><a class="board-card" th:each="board : ${boards}" th:href="@{/boards/{slug}(slug=${board.slug})}"><span class="board-icon" th:classappend="${board.slug == 'free'} ? 'board-icon-free'" aria-hidden="true"><img width="32" height="32" th:src="@{/images/boards/{filename}(filename=${board.slug + (board.slug == 'free' ? '.png' : '.svg')})}" alt=""></span><span><strong th:text="${board.title}">게시판</strong><small th:text="${board.description}">설명</small></span><span class="arrow" aria-hidden="true">↗</span></a></div></section>
     <div class="home-columns">
