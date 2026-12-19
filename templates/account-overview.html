@@ -5,6 +5,7 @@
 <div class="app-shell">
   <header th:replace="~{fragments/shell :: header}"></header>
   <main id="main" class="page-wrap narrow">
+    <a class="back-link" href="/" data-policy-back>← 뒤로</a><script th:src="@{/js/policy-navigation.js}" defer></script>
     <p class="notice-card" th:if="${message}" th:text="${message}"></p>
     <section class="article-card">
       <h1 th:text="${profile.nickname}">회원</h1>
@@ -14,7 +15,7 @@
       </div>
       <p th:if="${profile.has_icon}"><img th:src="@{/members/{id}/icon(id=${profile.id})}" width="64" height="64" alt="프로필 아이콘"></p>
       <th:block th:unless="${profile.has_icon}">
-        <p><img th:src="@{/images/default-avatar.svg}" width="64" height="64" alt="기본 프로필 이미지"></p>
+        <p><img th:src="@{/images/default-avatar.png}" width="64" height="64" alt="기본 프로필 이미지"></p>
         <p class="muted">기본 이미지 사용 중</p>
       </th:block>
 
