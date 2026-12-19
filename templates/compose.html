@@ -6,7 +6,7 @@
   <header th:replace="~{fragments/shell :: header}"></header>
   <main id="main" class="page-wrap narrow compose-page">
     <a class="back-link" th:if="${replyParent != null}" th:href="@{/posts/{id}(id=${replyParent.id})}">← 원글</a>
-    <a class="back-link" th:unless="${replyParent != null}" href="/boards">← 게시판</a>
+    <a class="back-link" th:unless="${replyParent != null}" href="/">← 홈</a>
     <div class="page-title compact">
       <p class="eyebrow">KDDN POST</p>
       <h1 th:text="${post != null ? '게시글 수정' : (replyParent != null ? '게시글 답글' : '글쓰기')}">글쓰기</h1>
@@ -36,7 +36,8 @@
       <div class="editor-field">
         <label for="post-body">내용</label>
         <textarea id="post-body" name="body" rows="12" required th:text="${post == null ? '' : post.body}"></textarea>
-        <p class="editor-hint">서식, 표, 글꼴을 도구 모음에서 고르세요. 수식·화학식은 도구 모음 옆 버튼으로 입력합니다.</p>
+        <p id="inline-image-notice" class="notice-card" role="status" aria-live="polite" hidden></p>
+        <p class="editor-hint">서식, 표, 글꼴, 본문 이미지를 도구 모음에서 고르거나 이미지를 직접 붙여넣고 끌어다 놓을 수 있습니다. 수식·화학식은 도구 모음 옆 버튼으로 입력합니다.</p>
       </div>
       <div id="formula-tools" class="formula-tools" aria-label="수식 도구">
         <button id="insert-math" class="button button-outline button-small" type="button">수식</button>
@@ -48,7 +49,7 @@
       </section>
       <label>이미지 첨부<input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple><small>게시물당 최대 5장, 파일당 3 MiB, 긴 변 4096px</small></label>
       <th:block th:if="${fileBoards != null and fileBoards != ''}"><fieldset th:replace="~{fragments/files :: field(${fileBoards}, ${post != null ? post.board_slug : boardSlug}, ${existingFiles})}"></fieldset></th:block>
-      <div class="form-actions"><a class="button button-outline" th:if="${replyParent != null}" th:href="@{/posts/{id}(id=${replyParent.id})}">취소</a><a class="button button-outline" th:unless="${replyParent != null}" href="/boards">취소</a><button id="post-save-button" class="button" type="submit">저장</button></div>
+      <div class="form-actions"><span id="inline-image-upload-status" class="upload-pending-status" role="status" aria-live="polite" hidden>이미지를 올리는 중입니다…</span><a class="button button-outline" th:if="${replyParent != null}" th:href="@{/posts/{id}(id=${replyParent.id})}">취소</a><a class="button button-outline" th:unless="${replyParent != null}" href="/">취소</a><button id="post-save-button" class="button" type="submit">저장</button></div>
       <p id="post-save-error" class="error-message" role="alert" hidden>본문을 입력해 주세요.</p>
     </form>
     <dialog id="formula-dialog" class="formula-dialog" aria-labelledby="formula-title">

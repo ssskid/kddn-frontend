@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<div class="app-shell">
+  <header th:replace="~{fragments/shell :: header}"></header>
+  <main id="main" class="page-wrap narrow">
+    <p class="notice-card" th:if="${message}" th:text="${message}"></p>
+    <section class="article-card">
+      <h1 th:text="${profile.nickname}">회원</h1>
+      <div class="profile-field-row">
+        <strong>아이콘</strong>
+        <span class="visibility-tag" th:classappend="${profile.icon_public} ? 'visibility-public' : 'visibility-private'" th:text="${profile.icon_public} ? '공개' : '비공개'">비공개</span>
+      </div>
+      <p th:if="${profile.has_icon}"><img th:src="@{/members/{id}/icon(id=${profile.id})}" width="64" height="64" alt="프로필 아이콘"></p>
+      <th:block th:unless="${profile.has_icon}">
+        <p><img th:src="@{/images/default-avatar.svg}" width="64" height="64" alt="기본 프로필 이미지"></p>
+        <p class="muted">기본 이미지 사용 중</p>
+      </th:block>
+
+      <div class="profile-field-row">
+        <strong>이메일</strong>
+        <span class="visibility-tag" th:classappend="${profile.email_public} ? 'visibility-public' : 'visibility-private'" th:text="${profile.email_public} ? '공개' : '비공개'">비공개</span>
+      </div>
+      <p th:if="${profile.email != null and !#strings.isEmpty(profile.email)}" th:text="${profile.email}"></p>
+      <p th:unless="${profile.email != null and !#strings.isEmpty(profile.email)}" class="muted">미입력</p>
+
+      <div class="profile-field-row">
+        <strong>한마디</strong>
+        <span class="visibility-tag" th:classappend="${profile.introduction_public} ? 'visibility-public' : 'visibility-private'" th:text="${profile.introduction_public} ? '공개' : '비공개'">비공개</span>
+      </div>
+      <p th:if="${profile.introduction != null and !#strings.isEmpty(profile.introduction)}" style="white-space:pre-wrap;overflow-wrap:anywhere" th:text="${profile.introduction}"></p>
+      <p th:unless="${profile.introduction != null and !#strings.isEmpty(profile.introduction)}" class="muted">미입력</p>
+
+      <div class="profile-field-row"><strong>링크</strong></div>
+      <ul class="profile-link-overview">
+        <li th:each="link : ${allLinks}">
+          <span th:text="${link.name}">링크</span>
+          <span class="visibility-tag" th:classappend="${link.publicVisible} ? 'visibility-public' : 'visibility-private'" th:text="${link.publicVisible} ? '공개' : '비공개'">비공개</span>
+          <a th:if="${link.url != null}" th:href="${link.url}" th:text="${link.url}" rel="noopener noreferrer nofollow" target="_blank"></a>
+          <span th:if="${link.url == null}" class="muted">미입력</span>
+        </li>
+      </ul>
+
+      <p th:text="|게시글 ${counts.posts}건 (삭제 ${counts.deleted_posts}, 숨김 ${counts.hidden_posts})|"></p>
+      <p th:text="|댓글 ${counts.comments}건 (삭제 ${counts.deleted_comments}, 숨김 ${counts.hidden_comments})|"></p>
+    </section>
+
+    <section class="article-card" th:if="${showPosts or showComments}">
+      <th:block th:if="${showPosts}">
+        <div class="profile-field-row">
+          <h2>작성한 게시글</h2>
+          <span class="visibility-tag" th:classappend="${profile.posts_public} ? 'visibility-public' : 'visibility-private'" th:text="${profile.posts_public} ? '공개' : '비공개'">비공개</span>
+        </div>
+        <ul th:if="${!#lists.isEmpty(posts)}"><li th:each="post : ${posts}"><a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.title}"></a></li></ul>
+        <p class="muted" th:if="${#lists.isEmpty(posts)}">작성한 게시글이 없습니다.</p>
+      </th:block>
+      <th:block th:if="${showComments}">
+        <div class="profile-field-row">
+          <h2>작성한 댓글</h2>
+          <span class="visibility-tag" th:classappend="${profile.comments_public} ? 'visibility-public' : 'visibility-private'" th:text="${profile.comments_public} ? '공개' : '비공개'">비공개</span>
+        </div>
+        <ul th:if="${!#lists.isEmpty(comments)}"><li th:each="comment : ${comments}"><a th:href="@{/posts/{id}(id=${comment.post_id})} + |#comment-${comment.id}|" th:text="${comment.body}"></a></li></ul>
+        <p class="muted" th:if="${#lists.isEmpty(comments)}">작성한 댓글이 없습니다.</p>
+      </th:block>
+      <th:block th:replace="~{fragments/profile-pager :: pager('/account', ${page}, ${totalPages}, ${hasNext})}"></th:block>
+    </section>
+
+    <section class="article-card">
+      <h2>내 계정</h2>
+      <p><a href="/account/member-profile">내 프로필 관리</a> · <a href="/account/settings">내 계정 정보 설정</a></p>
+      <p th:if="${viewerAdmin}"><a href="/admin/reports">관리자 신고 검토</a> · <a href="/admin/ip-activity">보안 기록 조회</a></p>
+    </section>
+  </main>
+  <footer th:replace="~{fragments/shell :: footer}"></footer>
+  <nav th:replace="~{fragments/shell :: mobile-dock}"></nav>
+</div>
+</body>
+</html>

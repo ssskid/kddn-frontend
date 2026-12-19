@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="profile-pager-wrap" th:fragment="pager(basePath, page, totalPages, hasNext)" aria-label="목록 페이지">
+  <div class="profile-pager">
+    <a class="profile-pager-link" th:if="${page > 1}" th:href="@{${basePath}(page=${page - 1})}">이전</a>
+    <span class="profile-pager-status" th:text="|${page} / ${totalPages}|">1 / 1</span>
+    <a class="profile-pager-link" th:if="${hasNext}" th:href="@{${basePath}(page=${page + 1})}">다음</a>
+  </div>
+</nav>
+</body>
+</html>

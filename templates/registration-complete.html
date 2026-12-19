@@ -14,7 +14,7 @@
       <p class="notice-card" th:if="${!memberInvitation and cooldownHours == 0}">이메일 인증이 완료되었습니다. 로그인 후 글과 댓글을 바로 작성할 수 있습니다.</p>
       <p class="notice-card" th:if="${!memberInvitation and cooldownHours > 0}" th:text="|이메일 인증이 완료되었습니다. 로그인 후 ${cooldownHours}시간이 지나면 글과 댓글을 작성할 수 있습니다.|"></p>
       <div class="form-actions">
-        <a class="button button-outline" href="/boards">게시판 둘러보기</a>
+        <a class="button button-outline" href="/">홈으로</a>
         <a class="button" href="/login">로그인</a>
       </div>
     </article>

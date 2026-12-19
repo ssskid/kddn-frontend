@@ -5,7 +5,7 @@
 <div class="app-shell">
   <header th:replace="~{fragments/shell :: header}"></header>
   <main id="main" class="page-wrap board-page">
-    <a class="back-link" href="/boards">← 게시판</a>
+    <a class="back-link" href="/">← 홈</a>
     <div class="page-title compact board-heading"><div><p class="eyebrow">BOARD</p><h1 th:text="${board.title}">게시판</h1><p th:text="${board.description}"></p></div><a th:if="${canCompose}" class="button" th:href="@{/posts/new(board=${board.slug})}">글쓰기 <span aria-hidden="true">＋</span></a><a th:if="${!canReport}" class="button" href="/login">로그인 후 글쓰기</a><span th:if="${canReport and !canCompose}" class="button button-disabled" aria-disabled="true" th:title="|작성 가능 시각 ${writeAvailableAt}|" th:text="|${cooldownHours}시간 작성 대기|">작성 대기</span></div>
     <p class="classic-board-rule" th:if="${board.slug == 'archive'}">자료를 올리기 전에 <a href="/boards/archive?q=%EC%9A%B4%EC%98%81+%EA%B7%9C%EC%A0%95">자료실 운영 규정</a>을 읽어 주세요. 파일당 50 MB, 받기는 로그인 회원만 가능합니다.</p>
     <section class="section-block screenshot-strip" th:if="${board.slug == 'screenshots' and !#lists.isEmpty(recentScreenshots)}"><div class="section-heading"><div><p class="eyebrow">SCREENSHOTS</p><h2>최근 스크린샷</h2></div></div><div class="screenshot-grid"><a class="screenshot-card" th:each="shot : ${recentScreenshots}" th:href="@{/posts/{id}(id=${shot.id})}"><img th:src="@{/media/{id}(id=${shot.preview_id})}" alt="스크린샷 미리보기" loading="lazy"><strong th:text="${shot.title}">제목</strong><small th:text="${shot.author}">작성자</small></a></div></section>

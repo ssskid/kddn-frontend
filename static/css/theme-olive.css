@@ -18,9 +18,9 @@ h1,h2,h3,.page-title h1,.section-heading h2{color:var(--ink-strong);letter-spaci
 .eyebrow{color:var(--accent);letter-spacing:.12em}
 
 /* 헤더: 짙은 띠 + 옛 메뉴 제목 느낌 */
-.site-header{height:56px;background:var(--panel-head);color:var(--ink);border-bottom:1px solid var(--line);gap:28px}
-.site-header .desktop-nav{gap:0;font-size:13px;font-weight:700;letter-spacing:.02em}
-.site-header .desktop-nav a{padding:0 12px;border-left:1px solid var(--line-soft);color:var(--ink)}
+.site-header{min-height:56px;height:auto;padding-top:6px;padding-bottom:6px;background:var(--panel-head);color:var(--ink);border-bottom:1px solid var(--line);gap:24px}
+.site-header .desktop-nav{flex-wrap:wrap;gap:2px 0;font-size:13px;font-weight:700;letter-spacing:.02em}
+.site-header .desktop-nav a{padding:0 10px;border-left:1px solid var(--line-soft);color:var(--ink);white-space:nowrap}
 .site-header .desktop-nav a:first-child{border-left:0}
 .site-header .desktop-nav a:hover{color:var(--link-hover);text-decoration:underline}
 .site-header .desktop-nav a::before{content:'» ';color:var(--accent)}
@@ -282,3 +282,35 @@ dialog#member-picker-dialog,.formula-dialog{border-radius:0;border-color:var(--l
 /* admin pagination (20261216-0705): text items such as "1 / 1", prev/next stay on one line */
 .page-wrap.admin-page .pagination{flex-wrap:nowrap;justify-content:center;margin:16px auto;max-width:100%}
 .page-wrap.admin-page .pagination a,.page-wrap.admin-page .pagination span{width:auto;min-width:30px;padding:0 10px;white-space:nowrap}
+
+/* 20261219-1915: narrow desktop nav, profile pager, my-info visibility badges, post author icon */
+@media(min-width:761px) and (max-width:1050px){
+  .site-header{gap:12px;padding-inline:16px}
+  .site-header .desktop-nav{font-size:12px}
+  .site-header .desktop-nav a{padding:0 7px}
+}
+.profile-pager-wrap{display:flex;justify-content:center;margin-top:16px}
+.profile-pager{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel-head);font-variant-numeric:tabular-nums}
+.profile-pager-status{min-width:4.5em;text-align:center;color:var(--ink-strong);font-weight:700}
+.profile-pager-link{color:var(--accent);font-weight:700;white-space:nowrap}
+.profile-pager-link:hover{color:var(--link-hover);text-decoration:underline}
+.profile-field-row{display:flex;align-items:center;gap:8px;margin-top:12px}
+.profile-field-row h2{margin:0}
+.visibility-tag{display:inline-block;padding:1px 6px;border:1px solid var(--line);border-radius:var(--radius);font-size:11px;font-weight:700;line-height:1.4}
+.visibility-public{background:var(--panel-head);color:var(--accent)}
+.visibility-private{background:var(--bg);color:var(--muted)}
+.profile-link-overview{display:grid;gap:6px;padding-left:18px}
+.profile-link-overview li{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.author-chip{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.author-chip-icon{width:24px;height:24px;border-radius:50%;object-fit:cover;background:var(--line);flex:none;display:block}
+.author-chip-icon.small{width:20px;height:20px}
+.comment-head{align-items:center}
+
+/* 20261219-1930: inline post images in post body and CKEditor */
+.article-body img,.rich-content img{max-width:100%;height:auto;display:block;margin:12px auto;border-radius:8px}
+.article-body figure.image,.rich-content figure.image{margin:16px auto;text-align:center;max-width:100%}
+.article-body figure.image img,.rich-content figure.image img{margin:0 auto}
+.article-body figure.image figcaption,.rich-content figure.image figcaption{margin-top:6px;color:var(--muted);font-size:12px;line-height:1.5;text-align:center}
+.ck.ck-editor__main>.ck-editor__editable img{max-width:100%;height:auto}
+.ck.ck-editor__main>.ck-editor__editable figure.image{max-width:100%;margin:12px auto}
+.upload-pending-status{align-self:center;color:var(--accent);font-size:12px;font-weight:600}
