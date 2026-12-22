@@ -205,6 +205,17 @@
     return null;
   };
 
+  if (window.CKEDITOR_TRANSLATIONS?.ko?.dictionary) {
+    Object.assign(window.CKEDITOR_TRANSLATIONS.ko.dictionary, {
+      'Insert media': '유튜브',
+      'Media embed': '유튜브 영상 넣기',
+      'Media URL': '유튜브 주소',
+      'Paste the media URL in the input.': '유튜브 영상이나 쇼츠 주소를 넣어 주세요.',
+      'Tip: Paste the URL into the content to embed faster.': '유튜브 영상이나 쇼츠 주소를 넣어 주세요.',
+      'This media URL is not supported.': '유튜브 영상 주소만 넣을 수 있습니다.'
+    });
+  }
+
   let editor;
   window.CKEDITOR.ClassicEditor.create(textarea, {
     licenseKey: 'GPL',
@@ -217,17 +228,37 @@
       window.CKEDITOR.Code, window.CKEDITOR.Indent, window.CKEDITOR.Table,
       window.CKEDITOR.TableToolbar, window.CKEDITOR.Font,
       window.CKEDITOR.Image, window.CKEDITOR.ImageUpload, window.CKEDITOR.ImageToolbar,
-      window.CKEDITOR.ImageTextAlternative
+      window.CKEDITOR.ImageTextAlternative,
+      window.CKEDITOR.MediaEmbedEditing, window.CKEDITOR.MediaEmbedUI
     ],
     extraPlugins: [KddnInlineUploadAdapterPlugin],
     toolbar: {
       items: ['heading', 'fontFamily', '|', 'bold', 'italic', 'underline', 'strikethrough', 'subscript', 'superscript', '|',
-        'link', 'bulletedList', 'numberedList', 'blockQuote', 'code', 'insertTable', 'uploadImage', 'undo', 'redo'],
+        'link', 'bulletedList', 'numberedList', 'blockQuote', 'code', 'insertTable', 'uploadImage', 'mediaEmbed', 'undo', 'redo'],
       shouldNotGroupWhenFull: true
     },
     image: {
       toolbar: ['imageTextAlternative'],
       upload: { types: ['jpeg', 'png', 'webp', 'gif'] }
+    },
+    mediaEmbed: {
+      previewsInData: false,
+      providers: [
+        {
+          name: 'youtube-shorts',
+          url: /^(?:(?:m|music)\.)?youtube\.com\/shorts\/[A-Za-z0-9_-]{11}(?:[/?#][^\s"'<>]*)?$/i,
+          html: () => '<div class="video-embed video-embed-short"><span class="video-embed-play">유튜브 영상</span><small>세로 영상(쇼츠)</small></div>'
+        },
+        {
+          name: 'youtube',
+          url: [
+            /^(?:(?:m|music)\.)?youtube\.com\/watch\?(?:[^\s#"'<>]*?&)??v=[A-Za-z0-9_-]{11}(?:[&#][^\s"'<>]*)?$/i,
+            /^(?:(?:m|music)\.)?youtube\.com\/(?:live|embed)\/[A-Za-z0-9_-]{11}(?:[/?#][^\s"'<>]*)?$/i,
+            /^youtu\.be\/[A-Za-z0-9_-]{11}(?:[/?#][^\s"'<>]*)?$/i
+          ],
+          html: () => '<div class="video-embed"><span class="video-embed-play">유튜브 영상</span><small>가로 영상</small></div>'
+        }
+      ]
     },
     table: { contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'] },
     fontFamily: { options: [
@@ -247,6 +278,8 @@
   }).then(instance => {
     editor = instance;
     if (!form) throw new Error('게시글 저장 폼을 찾을 수 없습니다.');
+    // Show the button name next to its icon.
+    instance.ui.view.toolbar.items.find((item) => item.label === '유튜브')?.set('withText', true);
 
     // Strip external (http/https/other-origin) images on paste before they enter the editor.
     if (instance.plugins.has('ClipboardPipeline')) {
@@ -356,7 +389,8 @@
       textarea.value = data;
       const text = data.replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;|&#xA0;/gi, ' ').replace(/&(?:amp|lt|gt|quot|#39);/gi, '').trim();
       const hasInlineImage = /<img\b[^>]*\bsrc="\/media\/i\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"/i.test(data);
-      if (!text && !hasInlineImage) {
+      const hasYoutubeEmbed = /<oembed\b/i.test(data);
+      if (!text && !hasInlineImage && !hasYoutubeEmbed) {
         event.preventDefault();
         if (saveError) saveError.hidden = false;
         instance.editing.view.focus();

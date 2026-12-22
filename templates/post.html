@@ -46,6 +46,25 @@
       </ol>
     </section>
 
+    <nav class="post-neighbors" aria-label="이전 다음 글" th:if="${nextPost != null or previousPost != null}">
+      <div class="post-neighbor-row" th:if="${nextPost != null}">
+        <span class="neighbor-label">다음</span>
+        <span class="neighbor-title-wrap">
+          <a class="neighbor-title" th:href="@{/posts/{id}(id=${nextPost.id})}" th:text="${nextPost.title}">다음 글 제목</a>
+          <small class="neighbor-comments" th:text="|[${nextPost.comments}]|">[0]</small>
+        </span>
+        <span class="neighbor-author" th:text="${nextPost.author}">작성자</span>
+      </div>
+      <div class="post-neighbor-row" th:if="${previousPost != null}">
+        <span class="neighbor-label">이전</span>
+        <span class="neighbor-title-wrap">
+          <a class="neighbor-title" th:href="@{/posts/{id}(id=${previousPost.id})}" th:text="${previousPost.title}">이전 글 제목</a>
+          <small class="neighbor-comments" th:text="|[${previousPost.comments}]|">[0]</small>
+        </span>
+        <span class="neighbor-author" th:text="${previousPost.author}">작성자</span>
+      </div>
+    </nav>
+
     <section id="comments" class="section-block comments">
       <div class="section-heading"><div><p class="eyebrow">DISCUSSION</p><h2>답글 <span class="comment-total" th:text="${commentCount}">0</span></h2></div></div>
       <details class="root-reply" th:if="${!post.deleted and canCompose}">
@@ -70,6 +89,7 @@
 <script th:if="${post.content_format == 'HTML'}" th:src="@{/vendor/katex/mhchem.min.js}" defer></script>
 <script th:if="${post.content_format == 'HTML'}" th:src="@{/vendor/katex/auto-render.min.js}" defer></script>
 <script th:if="${post.content_format == 'HTML'}" th:src="@{/js/math-render.js}" defer></script>
+<script th:if="${post.content_format == 'HTML'}" th:src="@{/js/video-embed.js}" defer></script>
 <script th:src="@{/js/plain-text-guard.js}" defer></script>
 </body>
 </html>

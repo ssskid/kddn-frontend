@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#3E5230">
   <title th:text="${title == '홈' ? 'KDDN | 한국 데이 오브 디피트 팬 커뮤니티' : 'KDDN | 한국 데이 오브 디피트 팬 커뮤니티 · ' + title}">KDDN | 한국 데이 오브 디피트 팬 커뮤니티</title>
   <meta name="description" th:content="${seoDescription}">
+  <meta name="keywords" th:if="${seoIndexable == true}" th:content="${seoKeywords}">
+  <meta name="naver-site-verification" th:if="${naverSiteVerification != null and !#strings.isEmpty(naverSiteVerification)}" th:content="${naverSiteVerification}">
   <meta name="robots" th:content="${seoIndexable == true ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'}">
   <meta property="og:site_name" content="KDDN">
   <meta property="og:locale" content="ko_KR">

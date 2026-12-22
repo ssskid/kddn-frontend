@@ -314,3 +314,36 @@ dialog#member-picker-dialog,.formula-dialog{border-radius:0;border-color:var(--l
 .ck.ck-editor__main>.ck-editor__editable img{max-width:100%;height:auto}
 .ck.ck-editor__main>.ck-editor__editable figure.image{max-width:100%;margin:12px auto}
 .upload-pending-status{align-self:center;color:var(--accent);font-size:12px;font-weight:600}
+
+/* 20261222-2215: YouTube click-to-play embed */
+.video-embed,.rich-content a.video-embed{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:100%;max-width:min(100%,720px);min-width:0;margin:12px auto;padding:16px;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#1F2919;color:var(--ink-strong);text-align:center;text-decoration:none}
+.video-embed:hover,.rich-content a.video-embed:hover{background:var(--panel-head);border-color:var(--accent);color:var(--ink-strong);text-decoration:none}
+.video-embed:focus-visible,.rich-content a.video-embed:focus-visible{outline:2px solid var(--link-hover);outline-offset:2px}
+.video-embed.video-embed-short,.rich-content a.video-embed.video-embed-short{aspect-ratio:9/16;max-width:min(100%,360px)}
+span.video-embed{padding:0}
+.article-body img.video-embed-thumb,.rich-content img.video-embed-thumb,.video-embed .video-embed-thumb{position:absolute;inset:0;z-index:0;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;object-fit:cover;display:block}
+a.video-embed::before{content:'';position:absolute;inset:0;z-index:1;background:rgba(15,20,13,.32);pointer-events:none}
+a.video-embed:hover::before{background:rgba(15,20,13,.2)}
+.video-embed-play{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:4px;background:rgba(15,20,13,.78);font-size:15px;font-weight:700;color:var(--ink-strong)}
+a.video-embed:hover .video-embed-play{background:rgba(24,33,20,.9)}
+.video-embed-play::before{content:'▶';color:var(--accent);font-size:14px}
+.video-embed small{position:relative;z-index:2;padding:3px 10px;border-radius:4px;background:rgba(15,20,13,.72);color:var(--ink);font-size:12px}
+.article-body .video-embed iframe{display:block;width:100%;height:100%;max-width:100%;border:0}
+.article-body td .video-embed,.article-body th .video-embed{margin:8px auto;min-width:0}
+
+/* 20261222-2215 r02: board list YouTube icon and post next/previous navigation */
+.board-title-line img.youtube-kind-icon,.post-notice .board-title-line img.youtube-kind-icon{flex:0 0 16px;width:16px;height:16px;align-self:center}
+.post-neighbors{margin-top:20px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.post-neighbor-row{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line-soft);font-size:13px}
+.post-neighbor-row:last-child{border-bottom:0}
+.post-neighbor-row:hover{background:var(--panel-alt)}
+.neighbor-label{color:var(--accent);font-size:12px;font-weight:700;white-space:nowrap}
+.neighbor-title-wrap{display:flex;align-items:baseline;gap:4px;min-width:0}
+.neighbor-title{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--link)}
+.neighbor-title:hover{color:var(--link-hover);text-decoration:underline}
+.neighbor-comments{flex:0 0 auto;color:var(--accent);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.neighbor-author{max-width:8.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;color:var(--muted);font-size:12px}
+@media(max-width:520px){
+  .post-neighbor-row{grid-template-columns:2.6rem minmax(0,1fr) auto;gap:6px;padding:7px 8px;font-size:12.5px}
+  .neighbor-author{max-width:5.5rem;font-size:11px}
+}

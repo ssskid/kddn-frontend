@@ -37,7 +37,7 @@
         <label for="post-body">내용</label>
         <textarea id="post-body" name="body" rows="12" required th:text="${post == null ? '' : post.body}"></textarea>
         <p id="inline-image-notice" class="notice-card" role="status" aria-live="polite" hidden></p>
-        <p class="editor-hint">서식, 표, 글꼴, 본문 이미지를 도구 모음에서 고르거나 이미지를 직접 붙여넣고 끌어다 놓을 수 있습니다. 수식·화학식은 도구 모음 옆 버튼으로 입력합니다.</p>
+        <p class="editor-hint">서식, 표, 글꼴, 본문 이미지를 도구 모음에서 고르거나 이미지를 직접 붙여넣고 끌어다 놓을 수 있습니다. 유튜브 영상은 도구 모음의 '유튜브' 버튼으로 주소를 입력해 넣습니다. 수식·화학식은 도구 모음 옆 버튼으로 입력합니다.</p>
       </div>
       <div id="formula-tools" class="formula-tools" aria-label="수식 도구">
         <button id="insert-math" class="button button-outline button-small" type="button">수식</button>

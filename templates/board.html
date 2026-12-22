@@ -21,6 +21,7 @@
                 <img th:if="${post.active_notice}" th:src="@{/images/notice-megaphone.svg}" width="32" height="32" alt="공지">
                 <span th:if="${post.parent_post_id != null}" class="post-reply-mark" aria-label="게시글 답글">ㄴ</span>
                 <img th:if="${post['file_icon'] != null}" class="file-kind-icon" th:src="@{/images/files/{n}.svg(n=${post.file_icon})}" width="16" height="16" th:alt="|${post.file_ext} 파일|" th:title="|${post.file_ext} 파일 ${post.file_count}개|">
+                <img th:if="${post['has_youtube'] == true}" class="youtube-kind-icon" th:src="@{/images/youtube.svg}" width="16" height="16" alt="유튜브 영상" title="유튜브 영상">
                 <a class="board-title-link" th:href="@{/posts/{id}(id=${post.id})}">
                   <strong th:classappend="${post.active_notice or #strings.startsWith(post.title,'[공지] ')} ? 'is-notice'" th:text="${post.title}">게시글 제목</strong>
                   <time class="relative-time" th:attr="data-created-epoch=${post.created_epoch}">작성 시각</time>
