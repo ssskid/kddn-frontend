@@ -5,7 +5,7 @@
 <header class="site-header">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <a class="brand" href="/" aria-label="KDDN 홈"><img class="brand-logo" th:src="@{/images/kddn-crate-wordmark.webp}" alt="KDDN"></a>
-  <nav class="desktop-nav" th:unless="${viewerMfaPending}" aria-label="주요 메뉴"><a href="/boards/notice">공지</a><a href="/boards/free">자유</a><a href="/boards/archive">자료실</a><a href="/boards/history">역사</a><a href="/boards/military">밀리터리</a><a href="/boards/screenshots">스크린샷</a></nav>
+  <nav class="desktop-nav" th:unless="${viewerMfaPending}" aria-label="주요 메뉴"><a href="/boards/notice">공지</a><a href="/boards/updates">업데이트</a><a href="/boards/free">자유</a><a href="/boards/archive">자료실</a><a href="/boards/history">역사</a><a href="/boards/military">밀리터리</a><a href="/boards/screenshots">스크린샷</a></nav>
   <div class="account-nav">
     <th:block th:if="${viewerAuthenticated}"><span class="current-user-id" th:text="${viewerEmail}"></span><a class="quiet-link" th:unless="${viewerMfaPending}" href="/account">내 정보</a><a class="quiet-link" th:if="${viewerAdmin}" href="/admin/reports">관리자</a><form class="logout-inline" method="post" th:action="@{/logout}"><button class="quiet-link" type="submit">로그아웃</button></form></th:block>
     <th:block th:unless="${viewerAuthenticated}"><a class="quiet-link" href="/login">로그인</a><a class="button button-small" href="/register">가입</a></th:block>
@@ -20,7 +20,7 @@
       <ul th:if="${viewerAuthenticated}"><li><a href="/account">» 내 정보</a></li><li th:if="${viewerAdmin}"><a href="/admin/reports">» 관리자</a></li></ul>
       <ul th:unless="${viewerAuthenticated}"><li><a href="/login">» 로그인</a></li><li><a href="/register">» 가입</a></li></ul>
       <p class="side-title">COMMUNITY</p>
-      <ul><li><a href="/boards/notice">» 공지</a></li><li><a href="/boards/free"><b>» 자유</b></a></li><li><a href="/boards/archive">» 자료실</a></li><li><a href="/boards/history">» 역사</a></li><li><a href="/boards/military">» 밀리터리</a></li><li><a href="/boards/screenshots">» 스크린샷</a></li></ul>
+      <ul><li><a href="/boards/notice">» 공지</a></li><li><a href="/boards/updates">» 업데이트</a></li><li><a href="/boards/free"><b>» 자유</b></a></li><li><a href="/boards/archive">» 자료실</a></li><li><a href="/boards/history">» 역사</a></li><li><a href="/boards/military">» 밀리터리</a></li><li><a href="/boards/screenshots">» 스크린샷</a></li></ul>
       <p class="side-title">INFO</p>
       <ul><li><a href="/board-policy">» 운영원칙</a></li><li><a href="/terms">» 이용약관</a></li><li><a href="/privacy">» 개인정보 처리방침</a></li></ul>
     </div>
