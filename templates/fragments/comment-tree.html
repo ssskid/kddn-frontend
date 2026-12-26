@@ -8,7 +8,6 @@
           <summary class="button button-outline button-small comment-action">수정</summary>
           <form method="post" th:action="@{/comments/{id}/edit(id=${comment.id})}" class="comment-edit-form">
             <label>수정할 내용<textarea name="body" rows="3" maxlength="5000" required th:text="${comment.body}"></textarea></label>
-            <small>일반 텍스트만 지원합니다. HTML 태그와 서식은 적용되지 않습니다.</small>
             <button class="button button-small" type="submit">수정 저장</button>
           </form>
         </details>
@@ -20,7 +19,6 @@
           <form method="post" th:action="@{/posts/{id}/comments(id=${postId})}" class="comment-reply-form">
             <input type="hidden" name="parentCommentId" th:value="${comment.id}">
             <label>답글<textarea name="body" rows="3" maxlength="5000" required></textarea></label>
-            <small>일반 텍스트만 지원합니다. HTML 태그와 서식은 적용되지 않습니다.</small>
             <button class="button button-small" type="submit">답글 등록</button>
           </form>
         </details>
