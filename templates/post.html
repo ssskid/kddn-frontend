@@ -19,6 +19,7 @@
       <div class="attachment-gallery" th:if="${!#lists.isEmpty(attachments)}"><img th:each="image : ${attachments}" th:src="@{/media/{id}(id=${image.id})}" th:classappend="${screenshotBoard ? 'screenshot-detail-image' : ''}" th:alt="${screenshotBoard ? '스크린샷 미리보기' : '게시물 첨부 이미지'}" loading="lazy"></div>
       <div class="article-actions">
         <a th:if="${!post.deleted and canReport}" class="quiet-link" th:href="@{/posts/{id}/report(id=${post.id})}">신고</a>
+        <a th:if="${!post.deleted and canModerateBoard == true}" class="quiet-link" th:href="@{/staff/posts/{id}(id=${post.id})}">운영</a>
         <a th:if="${!post.deleted and postingClosed != true and canCompose}" class="button button-small" th:href="@{/posts/{id}/reply(id=${post.id})}">게시글 답글</a>
         <span th:if="${!post.deleted and postingClosed != true and canReport and !canCompose}" class="button button-small button-disabled" aria-disabled="true" th:title="|작성 가능 시각 ${writeAvailableAt}|" th:text="|${cooldownHours}시간 대기 후 답글|">답글 대기</span>
         <a th:if="${!post.deleted and !canReport}" class="quiet-link" href="/login">로그인 후 답글 작성</a>

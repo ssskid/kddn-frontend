@@ -22,7 +22,7 @@
       <div class="title-with-tag">
         <label class="post-tag-field">말머리
           <select id="post-tag" name="tag" required>
-            <th:block th:each="entry : ${boardTags}"><option th:each="tag : ${entry.value}" th:value="${tag.name()}" th:text="${tag.name()}" th:attr="data-board=${entry.key},data-admin-only=${tag.restricted()}" th:selected="${entry.key == boardSlug and tag.name() == currentTag}"></option></th:block>
+            <th:block th:each="entry : ${boardTags}" th:if="${entry.key == (boardSlug != null ? boardSlug : (post != null ? post.board_slug : null))}"><option th:each="tag : ${entry.value}" th:value="${tag.name()}" th:text="${tag.name()}" th:attr="data-board=${entry.key},data-admin-only=${tag.restricted()}" th:selected="${tag.name() == currentTag}"></option></th:block>
           </select>
         </label>
         <label class="post-title-field">제목<input name="title" type="text" maxlength="200" th:value="${post != null ? titleText : (replyParent != null ? initialTitle : '')}" required></label>
@@ -50,6 +50,7 @@
       <div class="form-actions"><span id="inline-image-upload-status" class="upload-pending-status" role="status" aria-live="polite" hidden>이미지를 올리는 중입니다…</span><a class="button button-outline" th:if="${replyParent != null}" th:href="@{/posts/{id}(id=${replyParent.id})}">취소</a><a class="button button-outline" th:unless="${replyParent != null}" href="/">취소</a><button id="post-save-button" class="button" type="submit">저장</button></div>
       <p id="post-save-error" class="error-message" role="alert" hidden>본문을 입력해 주세요.</p>
     </form>
+    <template th:if="${post == null and replyParent == null}" id="post-tag-options"><th:block th:each="entry : ${boardTags}"><option th:each="tag : ${entry.value}" th:value="${tag.name()}" th:text="${tag.name()}" th:attr="data-board=${entry.key},data-admin-only=${tag.restricted()}"></option></th:block></template>
     <dialog id="formula-dialog" class="formula-dialog" aria-labelledby="formula-title">
       <div class="formula-dialog-content">
         <h2 id="formula-title">수식 입력</h2>

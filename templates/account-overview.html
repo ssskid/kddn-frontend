@@ -7,6 +7,12 @@
   <main id="main" class="page-wrap narrow">
     <a class="back-link" href="/" data-policy-back>← 뒤로</a><script th:src="@{/js/policy-navigation.js}" defer></script>
     <p class="notice-card" th:if="${message}" th:text="${message}"></p>
+    <section class="notice-card" th:if="${activeRestrictions != null and !#lists.isEmpty(activeRestrictions)}">
+      <strong>게시판 이용 제한 안내</strong>
+      <ul>
+        <li th:each="r : ${activeRestrictions}" th:text="|${r.boardTitle()} · 종료 시각: ${r.endsAtDisplay()} KST · 사유: ${r.reason()} · 이의신청: webmaster@kddn.net|"></li>
+      </ul>
+    </section>
     <section class="article-card">
       <h1 th:text="${profile.nickname}">회원</h1>
       <div class="profile-field-row">
@@ -67,9 +73,35 @@
       <th:block th:replace="~{fragments/profile-pager :: pager('/account', ${page}, ${totalPages}, ${hasNext})}"></th:block>
     </section>
 
+    <section class="article-card" id="clan" th:if="${clanOpen == true}">
+      <h2>클랜</h2>
+      <th:block th:if="${clanMembership != null and clanMembership.active()}">
+        <p><strong th:text="${clanMembership.label()}">클랜</strong> <span th:if="${clanMembership.leader()}">클랜장</span></p>
+        <p><a th:href="@{/boards/{slug}(slug=${clanMembership.slug()})}">클랜 게시판</a><th:block th:if="${clanMembership.leader()}"> · <a th:href="@{/clans/{slug}/manage(slug=${clanMembership.slug()})}">클랜 관리</a></th:block></p>
+        <p class="muted" th:if="${clanMembership.leader()}">클랜장은 다른 클랜원에게 클랜장을 넘긴 뒤 탈퇴할 수 있습니다.</p>
+        <form th:unless="${clanMembership.leader()}" method="post" th:action="@{/clans/leave}" class="form-card">
+          <label class="check-row"><input type="checkbox" name="confirm" value="yes" required><span>탈퇴하면 3일 동안 클랜에 다시 가입할 수 없습니다.</span></label>
+          <button class="button button-outline" type="submit">클랜 탈퇴</button>
+        </form>
+      </th:block>
+      <th:block th:if="${clanMembership != null and clanMembership.pending()}">
+        <p th:text="|${clanMembership.name()} 클랜의 승인을 기다리고 있습니다.|">승인 대기</p>
+        <form method="post" th:action="@{/clans/cancel}"><button class="button button-outline button-small" type="submit">신청 취소</button></form>
+      </th:block>
+      <th:block th:if="${clanMembership == null}">
+        <p class="muted" th:if="${clanRejoinAt != null}" th:text="|탈퇴한 뒤 3일 동안은 다시 가입할 수 없습니다. 신청 가능 시각: ${clanRejoinAt}|"></p>
+        <form th:if="${clanRejoinAt == null}" method="post" th:action="@{/clans/apply}" class="form-card">
+          <label>가입할 클랜<select name="clan" required><option value="">선택해 주세요</option><option th:each="c : ${clanList}" th:value="${c.slug()}" th:text="|${c.tag()} ${c.name()}|">클랜</option></select></label>
+          <p class="muted" th:replace="~{fragments/clan :: notice}"></p>
+          <button class="button" type="submit">가입 신청</button>
+        </form>
+      </th:block>
+    </section>
+
     <section class="article-card">
       <h2>내 계정</h2>
       <p><a href="/account/member-profile">내 프로필 관리</a> · <a href="/account/settings">내 계정 정보 설정</a></p>
+      <p th:if="${viewerModerator == true}"><a href="/staff">운영진 화면</a></p>
       <p th:if="${viewerAdmin}"><a href="/admin/reports">관리자 신고 검토</a> · <a href="/admin/ip-activity">보안 기록 조회</a></p>
     </section>
   </main>
